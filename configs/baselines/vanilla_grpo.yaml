@@ -1,0 +1,67 @@
+# Vanilla GRPO Configuration (No Curriculum)
+# Baseline for comparison with AECRL
+
+# Model Configuration (same as AECRL)
+model:
+  name: "Qwen/Qwen2.5-0.5B-Instruct"
+  use_lora: true
+  lora_r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  target_modules: ["q_proj", "v_proj", "k_proj", "o_proj"]
+
+# Training Configuration (same as AECRL)
+training:
+  num_epochs: 3
+  batch_size: 4
+  gradient_accumulation_steps: 4
+  learning_rate: 1.0e-5
+  max_grad_norm: 1.0
+  warmup_ratio: 0.1
+  bf16: true
+  seed: 42
+
+# GRPO Configuration (same as AECRL)
+grpo:
+  num_generations: 8
+  max_completion_length: 512
+  max_prompt_length: 256
+  temperature: 0.7
+  beta: 0.04
+
+# NO ENTROPY COMPUTATION for vanilla
+entropy:
+  num_samples: 1  # Minimal (not used)
+  sample_temperature: 0.7
+
+# NO CURRICULUM for vanilla
+curriculum:
+  low_threshold: 0.3  # Not used
+  high_threshold: 0.7  # Not used
+  update_frequency: 999999  # Never update
+  subset_size: 1  # Minimal
+  initial_easy_weight: 0.33  # Uniform sampling
+  final_hard_weight: 0.33  # Uniform sampling
+
+# Regularization (same as AECRL)
+regularization:
+  token_entropy_weight: 0.01
+
+# Evaluation (same as AECRL)
+evaluation:
+  eval_every: 500
+  num_eval_samples: 100
+  eval_datasets: ["gsm8k", "math500"]
+
+# Logging
+logging:
+  project_name: "aecrl-baselines"
+  run_name: "vanilla-grpo-qwen-0.5b"
+  log_every: 10
+  use_wandb: true
+
+# Output
+output:
+  checkpoint_dir: "./checkpoints/vanilla_grpo"
+  save_every: 1000
+  save_total_limit: 3

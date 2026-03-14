@@ -1,0 +1,68 @@
+# Two-Stage Curriculum Configuration (SENT Style)
+# Stage 1 (50%): Easy tasks only
+# Stage 2 (50%): All tasks uniformly
+
+# Model Configuration
+model:
+  name: "Qwen/Qwen2.5-0.5B-Instruct"
+  use_lora: true
+  lora_r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  target_modules: ["q_proj", "v_proj", "k_proj", "o_proj"]
+
+# Training Configuration
+training:
+  num_epochs: 3
+  batch_size: 4
+  gradient_accumulation_steps: 4
+  learning_rate: 1.0e-5
+  max_grad_norm: 1.0
+  warmup_ratio: 0.1
+  bf16: true
+  seed: 42
+
+# GRPO Configuration
+grpo:
+  num_generations: 8
+  max_completion_length: 512
+  max_prompt_length: 256
+  temperature: 0.7
+  beta: 0.04
+
+# Entropy Configuration - compute once to identify easy tasks
+entropy:
+  num_samples: 8
+  sample_temperature: 0.7
+
+# Two-Stage Curriculum
+curriculum:
+  low_threshold: 0.3  # Defines "easy" bucket
+  high_threshold: 0.7
+  update_frequency: 999999  # Never update
+  subset_size: 1  # Not used
+  initial_easy_weight: 1.0  # Stage 1: only easy
+  final_hard_weight: 0.33  # Stage 2: uniform
+
+# Regularization
+regularization:
+  token_entropy_weight: 0.01
+
+# Evaluation
+evaluation:
+  eval_every: 500
+  num_eval_samples: 100
+  eval_datasets: ["gsm8k", "math500"]
+
+# Logging
+logging:
+  project_name: "aecrl-baselines"
+  run_name: "twostage-curriculum-qwen-0.5b"
+  log_every: 10
+  use_wandb: true
+
+# Output
+output:
+  checkpoint_dir: "./checkpoints/twostage_curriculum"
+  save_every: 1000
+  save_total_limit: 3

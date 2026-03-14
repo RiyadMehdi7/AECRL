@@ -1,0 +1,50 @@
+# AECRL Requirements
+# Adaptive Entropy-Guided Curriculum Reinforcement Learning
+
+# Core Deep Learning
+torch>=2.1.0
+transformers>=4.40.0
+datasets>=2.18.0
+accelerate>=0.27.0
+
+# Reinforcement Learning
+# Note: AECRL does not require `trl` at runtime; it’s optional for comparison/experiments.
+# trl>=0.8.0
+
+# Efficient Training
+peft>=0.10.0
+# Optional: bitsandbytes for 8-bit/4-bit GPU loading (not supported on TPU/CPU-only setups)
+# bitsandbytes>=0.42.0
+
+# Logging and Experiment Tracking
+wandb>=0.16.0
+tensorboard>=2.15.0
+
+# Configuration Management
+omegaconf>=2.3.0
+pyyaml>=6.0
+
+# Evaluation and Analysis
+numpy>=1.24.0
+scipy>=1.11.0
+scikit-learn>=1.3.0
+matplotlib>=3.7.0
+seaborn>=0.13.0
+pandas>=2.0.0
+
+# Utilities
+tqdm>=4.66.0
+rich>=13.7.0
+
+# Optional: vLLM for faster inference (uncomment if using)
+# vllm>=0.3.0
+
+# Development Dependencies (optional)
+pytest>=7.4.0
+black>=23.12.0
+flake8>=7.0.0
+mypy>=1.8.0
+
+# Jupyter for notebooks
+jupyter>=1.0.0
+ipykernel>=6.28.0

@@ -1,0 +1,56 @@
+# Smoke-test configuration (CPU-friendly)
+#
+# Purpose: quick end-to-end sanity check of the training loop with minimal
+# compute/memory. This is not meant for research runs.
+
+model:
+  name: "sshleifer/tiny-gpt2"
+  use_lora: false
+
+training:
+  num_epochs: 1
+  batch_size: 1
+  gradient_accumulation_steps: 1
+  learning_rate: 1.0e-4
+  max_grad_norm: 1.0
+  warmup_ratio: 0.0
+  bf16: false
+  seed: 42
+
+grpo:
+  num_generations: 2
+  max_completion_length: 32
+  max_prompt_length: 128
+  temperature: 0.7
+  beta: 0.01
+
+entropy:
+  num_samples: 2
+  sample_temperature: 0.7
+
+curriculum:
+  low_threshold: 0.3
+  high_threshold: 0.7
+  update_frequency: 999999
+  subset_size: 10
+  initial_easy_weight: 0.6
+  final_hard_weight: 0.5
+
+regularization:
+  token_entropy_weight: 0.0
+
+evaluation:
+  eval_every: 999999
+  num_eval_samples: 0
+  eval_datasets: []
+
+logging:
+  project_name: "aecrl-smoke"
+  run_name: "smoke-cpu"
+  log_every: 1
+  use_wandb: false
+
+output:
+  checkpoint_dir: "./_smoke_checkpoints"
+  save_every: 999999
+  save_total_limit: 1

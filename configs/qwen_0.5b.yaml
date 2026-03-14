@@ -1,0 +1,17 @@
+# Qwen 0.5B Specific Configuration
+defaults:
+  - base_config
+
+model:
+  name: "Qwen/Qwen2.5-0.5B-Instruct"
+
+logging:
+  run_name: "qwen-0.5b-aecrl"
+
+# Optimized for 8GB VRAM
+training:
+  batch_size: 4
+  gradient_accumulation_steps: 4
+
+grpo:
+  num_generations: 8

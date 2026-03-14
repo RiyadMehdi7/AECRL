@@ -1,0 +1,60 @@
+# AECRL Configuration for Google Colab
+# Optimized for Colab Free Tier (T4 GPU, 15GB RAM)
+
+model:
+  name: "Qwen/Qwen2.5-0.5B-Instruct"
+  use_lora: true
+  lora_r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  target_modules: ["q_proj", "v_proj", "k_proj", "o_proj"]
+
+training:
+  num_epochs: 2              # Reduced from 3 for Colab time limits
+  batch_size: 2              # Reduced from 4 for memory constraints
+  gradient_accumulation_steps: 8  # Increased from 4 to maintain effective batch size
+  learning_rate: 1.0e-5
+  max_grad_norm: 1.0
+  warmup_ratio: 0.1
+  bf16: true
+  seed: 42
+
+grpo:
+  num_generations: 4         # Reduced from 8 for faster training
+  max_completion_length: 512
+  max_prompt_length: 256
+  temperature: 0.7
+  beta: 0.04
+
+entropy:
+  num_samples: 4             # Reduced from 8 for faster entropy computation
+  sample_temperature: 0.7
+
+curriculum:
+  low_threshold: 0.3
+  high_threshold: 0.7
+  update_frequency: 250      # Reduced from 500 for more frequent updates
+  subset_size: 100           # Reduced from 200 for faster updates
+  initial_easy_weight: 0.6
+  final_hard_weight: 0.5
+
+regularization:
+  token_entropy_weight: 0.01
+
+evaluation:
+  eval_every: 250            # More frequent evaluation
+  num_eval_samples: 50       # Smaller eval set for speed
+  eval_datasets: ["gsm8k"]
+
+logging:
+  project_name: "aecrl-colab"
+  run_name: "qwen-0.5b-colab"
+  log_every: 10
+  use_wandb: true
+
+output:
+  # IMPORTANT: Point to Google Drive for persistence!
+  # Change this path after mounting Drive
+  checkpoint_dir: "/content/drive/MyDrive/AECRL/checkpoints"
+  save_every: 500            # Frequent saves to prevent data loss
+  save_total_limit: 2        # Keep only 2 checkpoints to save Drive space

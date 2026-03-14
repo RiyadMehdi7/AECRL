@@ -1,0 +1,67 @@
+# AECRL Base Configuration
+# Adaptive Entropy-Guided Curriculum Reinforcement Learning
+
+# Model Configuration
+model:
+  name: "Qwen/Qwen2.5-0.5B-Instruct"
+  use_lora: true
+  lora_r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  target_modules: ["q_proj", "v_proj", "k_proj", "o_proj"]
+
+# Training Configuration
+training:
+  num_epochs: 3
+  batch_size: 4
+  gradient_accumulation_steps: 4
+  learning_rate: 1.0e-5
+  max_grad_norm: 1.0
+  warmup_ratio: 0.1
+  bf16: true
+  seed: 42
+
+# GRPO Configuration
+grpo:
+  num_generations: 8  # G in paper
+  max_completion_length: 512
+  max_prompt_length: 256
+  temperature: 0.7
+  beta: 0.04  # KL penalty coefficient
+
+# Entropy Configuration
+entropy:
+  num_samples: 8  # M samples for SE estimation
+  sample_temperature: 0.7
+
+# Curriculum Configuration
+curriculum:
+  low_threshold: 0.3  # Below = Easy
+  high_threshold: 0.7  # Above = Hard
+  update_frequency: 500  # Steps between re-estimation
+  subset_size: 200  # Tasks to re-estimate
+  initial_easy_weight: 0.6
+  final_hard_weight: 0.5
+
+# Entropy Regularization
+regularization:
+  token_entropy_weight: 0.01  # λ in paper
+
+# Evaluation
+evaluation:
+  eval_every: 500
+  num_eval_samples: 100
+  eval_datasets: ["gsm8k", "math500"]
+
+# Logging
+logging:
+  project_name: "aecrl"
+  run_name: "qwen-0.5b-gsm8k"
+  log_every: 10
+  use_wandb: true
+
+# Output
+output:
+  checkpoint_dir: "./checkpoints"
+  save_every: 1000
+  save_total_limit: 3

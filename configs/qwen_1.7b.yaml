@@ -1,0 +1,17 @@
+# Qwen 1.7B Specific Configuration
+defaults:
+  - base_config
+
+model:
+  name: "Qwen/Qwen2.5-1.5B-Instruct"
+
+logging:
+  run_name: "qwen-1.5b-aecrl"
+
+# Optimized for 16GB VRAM
+training:
+  batch_size: 2
+  gradient_accumulation_steps: 8
+
+grpo:
+  num_generations: 8
